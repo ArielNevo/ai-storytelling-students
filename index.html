@@ -292,6 +292,7 @@
 <section class="slide dark cine chapter c-violet" id="s-p3" data-min="28" data-part="03" data-narr="hide" data-title="מודל שגר אצלכם">
   <img class="art" src="media/scene/k3-local.webp" alt="" loading="lazy"><div class="sweep"></div>
   <div class="n">03</div><h2>מודל<br>שגר אצלכם</h2><p>ההקלטה נשארת במחשב. הקול יוצא ממנו.</p>
+  <button class="btn warm play" data-audio="media/audio/d.mp3"><i data-g="play"></i><span>להאזין</span></button>
 </section>
 
 <section class="slide" id="s-whylocal" data-part="03" data-title="למה מקומי" data-say="הבית שלי הוא הלוח שלי.">
@@ -393,9 +394,9 @@
 <section class="slide" id="s-lab" data-part="03" data-title="מעבדת הקול" data-narr="hide">
   <h2>אותו משפט, אותו מודל. מה השתנה?</h2>
   <div class="takes">
-    <div class="take"><div class="pb" aria-hidden="true"><i data-g="wave"></i></div><div><b>בלי ניקוד</b><span>התמלול שמע: ״נועה <mark>פתחתה קוביץ וגלתן אל הלחל אסף</mark>״</span></div><div class="score"><b>0.75</b>התאמה לתסריט</div></div>
-    <div class="take" data-step><div class="pb" aria-hidden="true"><i data-g="wave"></i></div><div><b>עם ניקוד מלא, לפי הכללים</b><span>התמלול שמע: ״נועה פתחה את הקובץ וגילתה לאן הלך <mark>קל</mark> הכסף״</span></div><div class="score"><b>0.98</b>התאמה לתסריט</div></div>
-    <div class="take" data-step><div class="pb" aria-hidden="true"><i data-g="wave"></i></div><div><b>עם מילה אחת מהמילון: כּוֹל במקום כָּל</b><span>התמלול שמע: ״נועה פתחה את הקובץ, וגילתה לאן הלך כל הכסף״</span></div><div class="score"><b>0.99</b>התאמה לתסריט</div></div>
+    <div class="take"><button class="pb" data-audio="media/audio/a.mp3" aria-label="האזנה: בלי ניקוד"><i data-g="play"></i></button><div><b>בלי ניקוד</b><span>התמלול שמע: ״נועה <mark>פתחתה קוביץ וגלתן אל הלחל אסף</mark>״</span></div><div class="score"><b>0.75</b>התאמה לתסריט</div></div>
+    <div class="take" data-step><button class="pb" data-audio="media/audio/b.mp3" aria-label="האזנה: עם ניקוד"><i data-g="play"></i></button><div><b>עם ניקוד מלא, לפי הכללים</b><span>התמלול שמע: ״נועה פתחה את הקובץ וגילתה לאן הלך <mark>קל</mark> הכסף״</span></div><div class="score"><b>0.98</b>התאמה לתסריט</div></div>
+    <div class="take" data-step><button class="pb" data-audio="media/audio/c.mp3" aria-label="האזנה: עם תיקון מהמילון"><i data-g="play"></i></button><div><b>עם מילה אחת מהמילון: כּוֹל במקום כָּל</b><span>התמלול שמע: ״נועה פתחה את הקובץ, וגילתה לאן הלך כל הכסף״</span></div><div class="score"><b>0.99</b>התאמה לתסריט</div></div>
   </div>
   <div class="insight" data-step>הציון עלה במאית אחת. האוזן שמעה הבדל גדול. לכן יש גם מדד וגם אדם.</div>
   <p class="src">הופק במחשב שלי, 29.12.2026: שלושה טייקים לכל גרסה, ומוצג אחד מכל שלושה. במילה ״כל״ המנוקדת לפי הכללים, אחד משלושה יצא תקין. עם התיקון, שלושתם. מדגם קטן, להדגמה.</p>
@@ -408,7 +409,7 @@
     <div class="card c-violet"><div class="ico"><i data-g="spark"></i></div><span class="tag">איך פותחים</span><h3>באנרגיה</h3><p>שש השניות הראשונות קובעות את המנגינה. התחלה עייפה תיתן סרט עייף.</p></div>
     <div class="card c-rose"><div class="ico"><i data-g="lock"></i></div><span class="tag">איפה שומרים</span><h3>רק אצלכם</h3><p>לא בריפו, לא בקבוצת הווטסאפ. מי שמחזיק בדגימה יכול לדבר בשמכם.</p></div>
   </div>
-  <div class="insight">גם הדגימה שלי לא נמצאת באתר הזה.</div>
+  <div class="insight">גם הדגימה שלי לא נמצאת באתר הזה. יש בו רק משפטים שהמודל יצר.</div>
   <p class="src">החלוקה ל־6 ול־10 שניות: קוד המקור של Chatterbox Multilingual, גרסה 0.1.7. במודל אחר המספרים יהיו שונים.</p>
 </section>
 
@@ -632,7 +633,7 @@ except ImportError:
 <section class="slide dark cine statement" id="s-close" data-part="סיום" data-title="שאלה לסיום" data-narr="hide">
   <img class="art" src="media/scene/k9-close.webp" alt="" loading="lazy">
   <h2>איזו חוליה בסיפור שלכם <span class="hl">לא תמסרו לאף אחד?</span></h2>
-  <p class="small">ד״ר אריאל נבו · התמונות באתר נוצרו בבינה מלאכותית</p>
+  <p class="small">ד״ר אריאל נבו · התמונות והקול באתר נוצרו בבינה מלאכותית</p>
 </section>
 </div>
 </main>
