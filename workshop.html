@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>התרגיל: מפת המשימות שלכם · סיפור בחלקים</title>
+<meta name="description" content="דף תרגיל לטלפון: כותבים רגע ורעיון, מחלקים למשימות, ומקבלים מפה מוכנה להעתקה.">
+<link rel="canonical" href="https://arielnevo.github.io/ai-storytelling-students/workshop.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="התרגיל · סיפור בחלקים">
+<meta property="og:description" content="כותבים רגע ורעיון, מחלקים למשימות, ומקבלים מפה מוכנה להעתקה.">
+<meta property="og:url" content="https://arielnevo.github.io/ai-storytelling-students/workshop.html">
+<meta property="og:image" content="https://arielnevo.github.io/ai-storytelling-students/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/page.css?v=1">
+<link rel="stylesheet" href="assets/page-light.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<header class="top"><a href="./" class="brand">סיפור בחלקים</a>
+<nav aria-label="ניווט"><a href="#s1">סיפור</a><a href="#s2">מפה</a><a href="#s3">בדיקה</a><a href="#s4">בבית</a></nav></header>
+<main id="main">
+  <section class="hero">
+    <h1>מפת המשימות שלכם</h1>
+    <p>כותבים רגע אחד ורעיון אחד, ומחליטים מי עושה כל משימה ואיך בודקים אותה.</p>
+    <div class="warn"><strong>לפני שמתחילים:</strong> בלי פרטים מזהים של אנשים אחרים. מה שתכתבו נשמר רק בדפדפן הזה.</div>
+    <div class="row"><button class="btn" id="ex" type="button">דוגמה: נועה</button><button class="btn ghost" id="clear" type="button">ניקוי</button></div>
+  </section>
+  <section id="s1" class="step">
+    <h2><span>1</span> הסיפור</h2>
+    <div class="field"><label for="out-type">מה התוצר?</label><select id="out-type"><option>סרטון של עד 90 שניות</option><option>מצגת של עד 8 שקפים</option></select></div>
+    <div class="field"><label for="who">מי המשתמש?</label><textarea id="who" rows="2"></textarea></div>
+    <div class="field"><label for="moment">באיזה רגע פוגשים אותו? מקום ושעה</label><textarea id="moment" rows="2"></textarea></div>
+    <div class="field"><label for="idea">הרעיון במשפט אחד</label><textarea id="idea" rows="2"></textarea></div>
+  </section>
+  <section id="s2" class="step">
+    <h2><span>2</span> המפה</h2>
+    <p>לכל משימה: מי מבצע, ומבחן שאפשר לענות עליו בכן או לא. משימה שלא צריך, מסמנים ״לא צריך״.</p>
+    <div id="tasks"></div>
+    <p class="warn" id="gap" aria-live="polite"></p>
+    <h3>המפה שלכם, כהנחיה למודל</h3>
+    <div class="out" id="out" aria-live="polite"></div>
+    <button class="btn" id="copy" type="button">העתקה</button><span class="copied" id="copied" hidden>הועתק</span>
+  </section>
+  <section id="s3" class="step">
+    <h2><span>3</span> מחליפים ובודקים</h2>
+    <p>קראו את המפה של מישהו אחר, וחפשו את החוליה החלשה.</p>
+    <ul class="rubric">
+      <li>איזו משימה בלי מבחן, או עם מבחן כמו ״שיהיה יפה״?</li>
+      <li>מה קורה למשימות הבאות אם התסריט משתנה?</li>
+      <li>איפה השער לפני השלב היקר?</li>
+      <li>איזו משימה נמסרה למודל, ועדיף להחזיר לאדם?</li>
+    </ul>
+  </section>
+  <section id="s4" class="step">
+    <h2><span>4</span> ממשיכים בבית</h2>
+    <ul class="rubric">
+      <li><b>בלי התקנה:</b> מקליטים קול אמיתי בטלפון, ומרכיבים בעורך וידאו בדפדפן.</li>
+      <li><b>עם מודל קול במחשב:</b> משתמשים בהנחיה לסוכן מהשקף <a href="./#/34">״מאפס למשפט ראשון״</a>. רק הקול שלכם, או של מי שאישר בכתב.</li>
+      <li><b>תוך כדי עבודה:</b> שומרים שלוש דוגמאות לתוצר שפסלתם או שיניתם, ומשפט על הסיבה.</li>
+      <li><b>בסוף:</b> מעתיקים מהמפה לטבלת ״אני וה־AI״.</li>
+    </ul>
+  </section>
+</main>
+<footer class="foot2"><p>ד״ר אריאל נבו · <a href="./">חזרה למצגת</a> · <a href="accessibility.html">הצהרת נגישות</a></p><p>הדוגמה מומצאת.</p></footer>
+<script src="assets/workshop.js?v=1"></script>
+</body>
+</html>

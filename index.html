@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סיפור בחלקים: מסרט אחד למפת משימות, בקול שלכם</title>
+<meta name="description" content="הרצאה לסטודנטים: איך מפרקים סיפור וסרט למשימות שאפשר לבדוק, ואיך מריצים במחשב מודל שמדבר בקול שלכם.">
+<link rel="canonical" href="https://arielnevo.github.io/ai-storytelling-students/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="סיפור בחלקים: מסרט אחד למפת משימות, בקול שלכם · ד״ר אריאל נבו">
+<meta property="og:description" content="הרצאה לסטודנטים: איך מפרקים סיפור וסרט למשימות שאפשר לבדוק, ואיך מריצים במחשב מודל שמדבר בקול שלכם.">
+<meta property="og:url" content="https://arielnevo.github.io/ai-storytelling-students/">
+<meta property="og:image" content="https://arielnevo.github.io/ai-storytelling-students/media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' https://arielnevo.github.io; frame-src 'none'; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/secular-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/rubik-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/gveret.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="assets/deck.css?v=1">
+<link rel="stylesheet" href="assets/light.css?v=1">
+<link rel="stylesheet" href="assets/story.css?v=1">
+</head>
+<body data-foot="סיפור בחלקים" data-short="סיפור בחלקים" data-channel="ai-storytelling-students">
+<a class="skip" href="#s-cover">דילוג לשקף הראשון</a>
+<main class="deck" aria-live="polite">
+<div class="stage">
+
+<section class="slide dark cine cover" id="s-cover" data-min="12" data-part="פתיחה" data-title="שער" data-narr="hide">
+  <img class="art" src="media/scene/k0-cover.webp" alt="">
+  <p class="pre">אוריינות בינה מלאכותית</p>
+  <h1 class="nosplit">סיפור<br><span class="hl">בחלקים</span></h1>
+  <p class="sub">איך מפרקים סרט למשימות, ומריצים חלק מהן אצלכם במחשב, בקול שלכם</p>
+  <p class="by">ד״ר אריאל נבו</p>
+</section>
+
+<section class="slide full dark" id="s-film" data-part="פתיחה" data-title="סרט: בעיית השליטה" data-narr="hide">
+  <div class="video-wrap"><video id="film1" preload="none" controls playsinline poster="media/poster-1.webp" src="https://arielnevo.github.io/what-you-asked-for/media/films/e01-he.mp4" aria-label="הסרט בעיית השליטה, מתוך הסדרה מה שביקשת"></video></div>
+  <button class="playcover" data-play="film1"><img loading="lazy" src="media/poster-1.webp" alt=""><span class="pl"><i aria-hidden="true">▶</i><span><small>מה שביקשת · סרט 1</small><b>בעיית השליטה</b><span>בזמן הצפייה, נסו לספור: כמה משימות נפרדות היו כאן?</span></span></span></button>
+</section>
+
+<section class="slide" id="s-guess" data-part="פתיחה" data-title="ניחוש: כמה משימות?" data-say="אני ספרתי. כואב לי הצוואר.">
+  <h2>כמה משימות נפרדות יש בסרט הזה?</h2>
+  <div class="guess"><input id="guess" type="range" min="1" max="150" value="10" aria-label="הניחוש שלכם"><output id="guess-out" class="bignum">10</output></div>
+  <div class="grid3">
+    <div class="card c-blue" data-step><div class="ico"><i data-g="image"></i></div><span class="tag">לכל שוט</span><h3>שלוש משימות</h3><p>לצייר תמונת פתיחה, להניע אותה, ולבדוק עד הפריים האחרון.</p></div>
+    <div class="card c-coral" data-step><div class="ico"><i data-g="film"></i></div><span class="tag">כשלושים שוטים</span><h3>כ־90 משימות</h3><p>שתיים וחצי דקות, בערך חמש שניות לשוט.</p></div>
+    <div class="card c-violet" data-step><div class="ico"><i data-g="layers"></i></div><span class="tag">ומסביב</span><h3>עוד עשר</h3><p>שאלה, תסריט, סגנון, קול, מוזיקה, כתוביות, עריכה ובקרה.</p></div>
+  </div>
+  <p class="src">אומדן שלנו לפי אורך הסרט ואורך שוט טיפוסי. הוא לא כולל שוטים שנפסלו וצוירו מחדש.</p>
+</section>
+
+<section class="slide" id="s-oneshot" data-part="פתיחה" data-title="בקשה אחת, ומה נשבר" data-say="״תעשה סרטון יפה.״ בטח.">
+  <h2>נועה ביקשה הכול בבת אחת</h2>
+  <div class="split2">
+    <div>
+      <div class="ask">״תכין לי סרטון של 90 שניות על הכלי שבניתי. שיהיה מרגש, מקצועי ובקול שלי.״</div>
+      <div class="paper"><h3>קיבלה סרטון. ומשהו בו לא עובד.</h3><p>זה התסריט? התמונות? הקול? היא לא יודעת, ולכן היא מבקשת הכול מחדש ומקבלת סרטון אחר עם בעיה אחרת.</p></div>
+    </div>
+    <div class="stackv">
+      <div class="opt2 c-coral" data-step><i data-g="search"></i><span><b>אי אפשר לאתר תקלה</b>רואים רק את התוצאה, לא את השלב שנכשל</span></div>
+      <div class="opt2 c-violet" data-step><i data-g="refresh"></i><span><b>אי אפשר לתקן חלק</b>כל תיקון זורק גם את מה שהצליח</span></div>
+      <div class="opt2 c-blue" data-step><i data-g="cpu"></i><span><b>אי אפשר לבחור כלי</b>מודל אחד עושה גם את מה שהוא חלש בו</span></div>
+      <div class="opt2 c-teal" data-step><i data-g="scale"></i><span><b>אי אפשר למדוד</b>״יפה״ הוא לא מבחן קבלה</span></div>
+    </div>
+  </div>
+  <p class="src">נועה היא סטודנטית מומצאת. היא בנתה כלי שמראה לה לאן הולך הכסף, ועכשיו היא צריכה לספר עליו.</p>
+</section>
+
+<section class="slide dark cine statement" id="s-thesis" data-part="פתיחה" data-title="המשפט המרכזי" data-narr="hide">
+  <img class="art" src="media/scene/k8-chain.webp" alt="" loading="lazy">
+  <h2>סרט טוב הוא שרשרת של משימות <span class="hl">שאפשר לבדוק.</span></h2>
+  <p>מי שמפרק נכון בוחר לכל חוליה כלי, מבחן ואחראי.</p>
+</section>
+
+<section class="slide" id="s-agenda" data-part="פתיחה" data-title="המסלול" data-say="אני הולך ראשון. ברצפת שחמט.">
+  <h2>מסיפור אחד לצינור הפקה</h2>
+  <nav class="journey" id="journey" aria-label="חלקי ההרצאה">
+    <svg class="road" viewBox="0 0 1500 600" aria-hidden="true"><defs><linearGradient id="jg" x1="1" x2="0"><stop offset="0" stop-color="#74b4e8"/><stop offset=".6" stop-color="#0876c9"/><stop offset="1" stop-color="#f4a836"/></linearGradient></defs>
+      <path class="base" d="M1420,520 C1300,520 1290,430 1170,430 C1050,430 1040,340 920,340 C800,340 790,250 670,250 C550,250 540,170 420,170 C300,170 290,90 170,90"/>
+      <path class="line" d="M1420,520 C1300,520 1290,430 1170,430 C1050,430 1040,340 920,340 C800,340 790,250 670,250 C550,250 540,170 420,170 C300,170 290,90 170,90"/>
+      <path class="dash" d="M1420,520 C1300,520 1290,430 1170,430 C1050,430 1040,340 920,340 C800,340 790,250 670,250 C550,250 540,170 420,170 C300,170 290,90 170,90"/>
+      <circle class="spark" r="8"/></svg>
+    <button class="station c-coral" data-goto="s-p1" data-at="0"><span class="dot"><i data-g="heart"></i></span><b>סיפור</b><small>מה המפרט</small></button>
+    <button class="station c-blue" data-goto="s-p2" data-at=".2"><span class="dot"><i data-g="map"></i></span><b>משימות</b><small>מפת תלויות</small></button>
+    <button class="station c-violet" data-goto="s-p3" data-at=".4"><span class="dot"><i data-g="laptop"></i></span><b>מודל מקומי</b><small>הקול שלי</small></button>
+    <button class="station c-teal" data-goto="s-p4" data-at=".6"><span class="dot"><i data-g="film"></i></span><b>תמונה ותנועה</b><small>הקשר משותף</small></button>
+    <button class="station c-rose" data-goto="s-p5" data-at=".8"><span class="dot"><i data-g="scale"></i></span><b>איכות</b><small>מה פוסלים</small></button>
+    <button class="station goal" data-goto="s-ex" data-at="1"><span class="dot"><i data-g="flag"></i></span><b>המפה שלכם</b><small>תרגיל</small></button>
+  </nav>
+</section>
+
+<section class="slide dark cine chapter c-coral" id="s-p1" data-min="12" data-part="01" data-narr="hide" data-title="הסיפור הוא המפרט">
+  <img class="art" src="media/scene/k1-story.webp" alt="" loading="lazy"><div class="sweep"></div>
+  <div class="n">01</div><h2>הסיפור<br>הוא המפרט</h2><p>לפני שמחלקים למשימות, צריך לדעת מה בונים.</p>
+</section>
+
+<section class="slide" id="s-facts" data-part="01" data-title="אותו מוצר, פעמיים" data-say="אני זוכר רק אחד מהם.">
+  <h2>אותו מוצר, פעמיים</h2>
+  <div data-exp class="maptabs">
+    <div class="tabs seg" role="group" aria-label="גרסה"><button>רשימת יכולות</button><button>סיפור</button></div>
+    <div class="panes">
+      <div class="paper big"><h3>כלי לניהול תקציב אישי</h3><ul class="clean"><li>מצליב בין קובץ הבנק לקובץ האשראי</li><li>מזהה מנויים שחוזרים בכל חודש</li><li>מציג תחזית עד סוף הסמסטר</li><li>בנוי עם סוכן קוד, ונבדק על ידי סוכן שני</li></ul></div>
+      <div class="paper big"><h3>יום שלישי, 23:40</h3><p>נועה עומדת בקופה, והכרטיס נדחה. בחשבון נשארו 708.90 ₪, ועד סוף הסמסטר יש עוד שישה שבועות.</p><p>בלילה היא גוררת שני קבצים לתיקייה. דקות אחר כך היא רואה שורה אחת שהיא לא מכירה: מנוי שהיא משלמת עליו כבר שנה.</p><p><b>היא מבטלת אותו. ואז היא מבטלת עוד אחד.</b></p></div>
+    </div>
+  </div>
+  <div class="insight">הסיפור מכיל את כל היכולות, אבל הן מופיעות רק כשנועה צריכה אותן.</div>
+  <p class="src">הדמות, הסכומים והאירועים מומצאים.</p>
+</section>
+
+<section class="slide" id="s-research" data-part="01" data-title="מה המחקר אומר על סיפורים" data-narr="hide">
+  <h2>סיפור משכנע. סיפור ממוצע נשכח.</h2>
+  <div class="grid2">
+    <div class="card c-teal"><div class="ico"><i data-g="book"></i></div><span class="tag">Green &amp; Brock, 2000</span><h3>שקיעה בסיפור משנה עמדה</h3><p>קוראים ששקעו יותר בסיפור אימצו יותר מהעמדות שבו, גם כשנאמר להם שהוא בדיוני.</p></div>
+    <div class="card c-violet" data-step><div class="ico"><i data-g="users"></i></div><span class="tag">Doshi &amp; Hauser, 2024</span><h3>יצירתי יותר, ודומה יותר</h3><p>סיפורים שנעזרו ברעיונות של מודל דורגו כיצירתיים יותר, אבל דמו יותר זה לזה.</p></div>
+  </div>
+  <div class="insight" data-step>המשמעות למפת המשימות: את הרעיון ואת הפרט שרק אתם יודעים, לא מאצילים.</div>
+  <p class="src">JPSP 79(5), 2000 · Science Advances 10(28), 2024. השורה האחרונה היא פרשנות שלנו.</p>
+</section>
+
+<section class="slide" id="s-spine" data-part="01" data-title="שלד הסיפור" data-narr="hide">
+  <h2>שלד הסיפור, במבנה שמודל יכול לקבל</h2>
+  <div class="grid2 build" data-nonet>
+    <div>
+      <div class="field"><label for="sp1">פעם…</label><input id="sp1" value="נועה בדקה את החשבון רק כשהכרטיס נדחה"></div>
+      <div class="field"><label for="sp2">ובכל חודש…</label><input id="sp2" value="הכסף נגמר לפני שהחודש נגמר, והיא לא ידעה למה"></div>
+      <div class="field"><label for="sp3">עד שיום אחד…</label><input id="sp3" value="נשארו 708.90 ₪ לשישה שבועות"></div>
+      <div class="field"><label for="sp4">ובגלל זה…</label><input id="sp4" value="היא בנתה כלי שמצליב בין הבנק לאשראי"></div>
+      <div class="field"><label for="sp5">עד שלבסוף…</label><input id="sp5" value="היא מצאה מנוי ששילמה עליו שנה בלי לדעת"></div>
+      <div class="field"><label for="sp6">ומאז…</label><input id="sp6" value="היא פותחת את הדף פעם בשבוע, לפני הקניות"></div>
+    </div>
+    <div class="outcol"><div class="prompt" id="spine-out" aria-live="polite"></div><div><button class="btn primary" data-copy="spine-out">העתקה</button><span class="copied" hidden>הועתק</span></div></div>
+  </div>
+  <p class="src">על בסיס Story Spine של קן אדמס. הפלט כתוב בשדות קבועים, כדי שהמשימות הבאות יוכלו לקרוא אותו.</p>
+</section>
+
+<section class="slide" id="s-signs" data-part="01" data-title="שישה מבחני קבלה" data-say="מבחן. המילה האהובה עליי.">
+  <h2>מ״מרגש ומקצועי״ למבחנים שאפשר להריץ</h2>
+  <table class="tbl"><thead><tr><th>סימן איכות</th><th>המבחן</th><th>מי בודק</th></tr></thead><tbody>
+    <tr><th>אדם ורגע</th><td>בשורה הראשונה יש שם, מקום ושעה</td><td>מודל, ואז אתם</td></tr>
+    <tr><th>רעיון אחד</th><td>שלושה צופים מסכמים במשפט, והמשפטים מתאימים</td><td>אנשים</td></tr>
+    <tr><th>המוצר עצמו</th><td>רואים צילום מסך אמיתי של המערכת בפעולה</td><td>אתם</td></tr>
+    <tr><th>כל פריט עובד</th><td>מוחקים סצנה. אם לא חסר דבר, היא מיותרת</td><td>אתם</td></tr>
+    <tr><th>הקול שלכם</th><td>יש פרט אחד לפחות שמודל לא היה יכול להמציא</td><td>אתם</td></tr>
+    <tr><th>גימור</th><td>תמלול חוזר של הקריינות זהה לתסריט, והעובדות נבדקו</td><td>קוד ומודל</td></tr>
+  </tbody></table>
+  <p class="src">ששת הסימנים מתוך הנחיות פרויקט הסיום. המבחנים הם הצעה שלנו לתרגום שלהם לבדיקה.</p>
+</section>
+
+<section class="slide dark cine chapter c-blue" id="s-p2" data-min="28" data-part="02" data-narr="hide" data-title="חלוקה למשימות">
+  <img class="art" src="media/scene/k2-tasks.webp" alt="" loading="lazy"><div class="sweep"></div>
+  <div class="n">02</div><h2>חלוקה<br>למשימות</h2><p>איפה חותכים, מה עובר בין החלקים, ומתי עדיף לא לחתוך.</p>
+</section>
+
+<section class="slide" id="s-why" data-part="02" data-title="מה המחקר אומר על פירוק" data-say="16 זה לא ציון. זו הודעה.">
+  <h2>אותו מודל, פירוק אחר</h2>
+  <div class="grid3">
+    <div class="card c-blue"><div class="ico"><i data-g="layers"></i></div><span class="tag">מהקל אל הקשה</span><div class="bignum"><bdi>16%</bdi> ← <bdi>99%</bdi></div><p>דיוק במבחן הרכבה לשוני, כשהבעיה פורקה לתת־בעיות שנפתרו לפי הסדר.</p></div>
+    <div class="card c-coral" data-step><div class="ico"><i data-g="chat"></i></div><span class="tag">שיחה שמתגלגלת</span><div class="bignum">39%−</div><p>ירידה ממוצעת בביצועים כשהדרישות נמסרו בטפטוף, לעומת הוראה מלאה אחת.</p></div>
+    <div class="card c-teal" data-step><div class="ico"><i data-g="users"></i></div><span class="tag">20 משתתפים</span><h3>יותר שליטה</h3><p>שרשור של צעדים שיפר את התוצאה, ואת תחושת השקיפות והשליטה.</p></div>
+  </div>
+  <div class="insight" data-step>לפרק טוב. לטפטף לא. כל משימה מקבלת מפרט שלם משלה.</div>
+  <p class="src"><bdi dir="ltr">Zhou et al., 2022. Least-to-Most</bdi>, מבחן SCAN, מול שרשרת חשיבה · <bdi dir="ltr">Laban et al., 2025. LLMs Get Lost</bdi> · <bdi dir="ltr">Wu et al., 2021. AI Chains</bdi>. המודלים שנבדקו ישנים; הפערים היום עשויים להיות אחרים.</p>
+</section>
+
+<section class="slide" id="s-map" data-part="02" data-title="מפת המשימות" data-narr="hide">
+  <div class="maphead"><h2>הסרטון של נועה, כמפת תלויות</h2><div class="seg" id="map-mode" role="group" aria-label="תצוגה"><button aria-pressed="true" data-v="blast">מה חוזר אם משנים</button><button aria-pressed="false" data-v="par">מה במקביל</button><button aria-pressed="false" data-v="crit">המסלול הארוך</button></div></div>
+  <div class="mapwrap"><div id="map" role="group" aria-label="אחת עשרה משימות"></div><div class="paper" id="map-out" aria-live="polite"></div></div>
+</section>
+
+<section class="slide" id="s-cut" data-part="02" data-title="איפה חותכים" data-say="חותכים בנייר. לא בי.">
+  <h2>איפה עובר החיתוך?</h2>
+  <div class="grid4">
+    <div class="card c-blue"><div class="ico"><i data-g="doc"></i></div><span class="tag">כלל 1</span><h3>תוצר שאפשר לשמור</h3><p>כל משימה מסתיימת בקובץ, ולא ברושם משיחה.</p></div>
+    <div class="card c-teal" data-step><div class="ico"><i data-g="check"></i></div><span class="tag">כלל 2</span><h3>מבחן אחד ברור</h3><p>אי אפשר לומר אם זה עבר? המשימה עדיין גדולה מדי.</p></div>
+    <div class="card c-violet" data-step><div class="ico"><i data-g="cpu"></i></div><span class="tag">כלל 3</span><h3>מומחיות אחת</h3><p>כשמשתנה סוג המודל, מתחילה משימה חדשה.</p></div>
+    <div class="card c-coral" data-step><div class="ico"><i data-g="link"></i></div><span class="tag">כלל 4</span><h3>מעט תלויות</h3><p>אם שתי משימות משתנות תמיד יחד, הן משימה אחת.</p></div>
+  </div>
+  <div class="insight" data-step>מי שלמד תכנות מכיר את זה: לכידות גבוהה בפנים, צימוד נמוך בחוץ.</div>
+  <p class="src">ארבעת הכללים הם סינתזה שלנו, בהשראת עקרונות מודולריות בהנדסת תוכנה.</p>
+</section>
+
+<section class="slide" id="s-contract" data-part="02" data-title="חוזה משימה" data-narr="hide">
+  <h2>חוזה משימה: שישה שדות</h2>
+  <div class="split2 top">
+    <dl class="contract"><dt>משימה</dt><dd>שוט 3, תמונת פתיחה</dd><dt>קלט</dt><dd>לוח סצנות (שורה 3), דף הקשר, תמונת נועה</dd><dt>פלט</dt><dd>תמונה אחת, יחס 16:9, בלי טקסט בתוכה</dd><dt>מבחן</dt><dd>נועה לבד, מחזיקה קבלה, אותו תיק צהוב</dd><dt>מבצע</dt><dd>מודל תמונה בענן, עד 3 ניסיונות</dd><dt>עצירה</dt><dd>נכשל שלוש פעמים? חוזרים ללוח הסצנות. לא מנסים פעם רביעית</dd></dl>
+    <div class="stackv">
+      <div class="opt2 c-blue" data-step><i data-g="doc"></i><span><b>קלט סגור</b>רק מה שצריך. לא כל היסטוריית השיחה</span></div>
+      <div class="opt2 c-teal" data-step><i data-g="check"></i><span><b>מבחן שנכתב לפני</b>אחרת נתאהב בתמונה יפה ולא נכונה</span></div>
+      <div class="opt2 c-coral" data-step><i data-g="refresh"></i><span><b>תנאי עצירה</b>כישלון חוזר הוא סימן לבעיה בשלב הקודם</span></div>
+    </div>
+  </div>
+  <div class="insight" data-step>החוזה הוא גם ההנחיה למודל, גם רשימת הבדיקה, וגם השורה שלכם בטבלת ״אני וה־AI״.</div>
+</section>
+
+<section class="slide" id="s-patterns" data-part="02" data-title="חמש תבניות עבודה" data-narr="hide">
+  <h2>חמש תבניות, והסרטון של נועה</h2>
+  <div class="split2" data-exp>
+    <div class="tabs v">
+      <button class="opt2 c-blue"><i data-g="link"></i><span><b>שרשרת</b>Prompt chaining</span></button>
+      <button class="opt2 c-gold"><i data-g="compass"></i><span><b>ניתוב</b>Routing</span></button>
+      <button class="opt2 c-teal"><i data-g="layers"></i><span><b>מקביליות</b>Parallelization</span></button>
+      <button class="opt2 c-violet"><i data-g="users"></i><span><b>מתזמר ועובדים</b>Orchestrator–workers</span></button>
+      <button class="opt2 c-coral"><i data-g="scale"></i><span><b>כותב ומבקר</b>Evaluator–optimizer</span></button>
+    </div>
+    <div class="panes">
+      <div class="paper"><h3>כל צעד מקבל את הפלט של הקודם</h3><p><b>אצל נועה:</b> שלד, תסריט, לוח סצנות. בין צעד לצעד יש שער: בדיקה קצרה שעוצרת את השרשרת.</p><p class="why2">מתאים כשסדר הפעולות ידוע מראש.</p></div>
+      <div class="paper"><h3>מסווגים, ואז שולחים למומחה</h3><p><b>אצל נועה:</b> שוט עם אדם הולך למודל תמונה. שוט של המסך הולך להקלטת מסך. גרף נבנה בקוד.</p><p class="why2">מתאים כשיש סוגי קלט שונים באמת.</p></div>
+      <div class="paper"><h3>כמה משימות בבת אחת, או כמה גרסאות</h3><p><b>אצל נועה:</b> 18 תמונות נוצרות במקביל. ולקריינות: שלושה טייקים לאותו משפט, ובוחרים אחד.</p><p class="why2">מתאים בענן. במחשב אחד, זיכרון הוא הגבול.</p></div>
+      <div class="paper"><h3>מודל אחד מחלק, אחרים מבצעים</h3><p><b>אצל נועה:</b> הסוכן קורא את התסריט, מחליט לבד על מספר השוטים, ושולח כל אחד לעובד נפרד.</p><p class="why2">מתאים כשלא יודעים מראש כמה משימות יהיו.</p></div>
+      <div class="paper"><h3>אחד יוצר, אחר בודק, וחוזרים</h3><p><b>אצל נועה:</b> מודל כותב תסריט, מודל שני מחפש משפטים שכל אחד היה יכול לכתוב, והראשון מתקן.</p><p class="why2">מתאים רק כשיש קריטריון שאפשר לנסח.</p></div>
+    </div>
+  </div>
+  <p class="src">Anthropic, 2024. Building Effective Agents. הדוגמאות שלנו. הכותבים ממליצים להתחיל בפתרון הפשוט ביותר, ולהוסיף מורכבות רק כשצריך.</p>
+</section>
+
+<section class="slide" id="s-gate" data-part="02" data-title="כמה שווה שער" data-say="שער. לא קיר.">
+  <h2>שער לפני כל שלב יקר</h2>
+  <div class="split2 top">
+    <div>
+      <div class="calc"><label for="g-n">שוטים בסרטון <output id="g-no"></output></label><input id="g-n" type="range" min="6" max="40" value="18"></div>
+      <div class="calc"><label for="g-p">תמונות פתיחה פגומות <output id="g-po"></output></label><input id="g-p" type="range" min="0" max="60" step="5" value="30"></div>
+      <div class="calc"><label for="g-m">זמן להנפשת שוט, בדקות <output id="g-mo"></output></label><input id="g-m" type="range" min="1" max="10" value="5"></div>
+      <div class="note2">חמש דקות הן מה שלוקח אצלי שוט של חמש שניות, במודל וידאו שרץ על מחשב נייד.</div>
+    </div>
+    <div class="bars2" id="gate-out" aria-live="polite"></div>
+  </div>
+  <div class="insight">בדיקת התמונות לוקחת דקות. כל תמונה פגומה שעברה עולה עוד הנפשה מלאה.</div>
+  <p class="src">חישוב להמחשה: מספר השוטים, כפול שיעור הפגומים, כפול זמן ההנפשה. בהנחה שהשער תופס את כל הפגומות.</p>
+</section>
+
+<section class="slide" id="s-ba" data-part="02" data-title="מבחן שנכשל, ומה תוקן" data-narr="hide">
+  <h2>חמישה חוזים שנכשלו אצלי</h2>
+  <div class="grid2 build" data-nonet style="grid-template-columns:1.25fr 1fr">
+    <div>
+      <div class="ba" id="ba"><img class="before" src="media/shots/e07_s21-first.webp" loading="lazy" alt=""><img class="after" src="media/shots/e07_s21-final.webp" loading="lazy" alt=""><span class="lbl r">ניסיון ראשון</span><span class="lbl l">בסרט</span><div class="handle" aria-hidden="true"></div><input type="range" min="0" max="100" value="50" aria-label="השוואה בין הניסיון הראשון לגרסה בסרט"></div>
+      <div class="chips" id="ba-pick" role="group" aria-label="בחירת שוט" style="margin-top:16px"></div>
+    </div>
+    <div class="agd" id="ba-text" aria-live="polite"></div>
+  </div>
+  <p class="src">מתוך הפקת הסדרה ״מה שביקשת״. בכל המקרים, התיקון היה בחוזה ולא בעוד ניסיון.</p>
+</section>
+
+<section class="slide" id="s-route" data-part="02" data-title="משחק: למי מוסרים?" data-narr="hide">
+  <h2>למי מוסרים את המשימה?</h2>
+  <div class="permq" id="route">
+    <div class="permcard" aria-live="polite"><small></small><b></b></div>
+    <div class="chips" role="group" aria-label="הבחירה שלכם">
+      <button class="btn no" data-a="me"><i data-g="user"></i>אני</button>
+      <button class="btn mid" data-a="cloud"><i data-g="cloud"></i>מודל בענן</button>
+      <button class="btn ok" data-a="local"><i data-g="laptop"></i>מודל אצלי</button>
+      <button class="btn codeb" data-a="code"><i data-g="code"></i>קוד רגיל</button>
+    </div>
+    <div class="note2" aria-live="polite"></div>
+    <button class="chip" data-next>המשימה הבאה</button>
+  </div>
+  <p class="src">התשובות הן שיקול דעת שלנו. בחלק מהמקרים אפשר להגן על תשובה אחרת.</p>
+</section>
+
+<section class="slide" id="s-whennot" data-part="02" data-title="מתי לא לפרק" data-say="יותר סוכנים. יותר חשבון.">
+  <h2>לפירוק יש מחיר</h2>
+  <div class="grid3">
+    <div class="card c-violet"><div class="ico"><i data-g="trophy"></i></div><span class="tag">הרווח</span><div class="bignum">90.2%+</div><p>יתרון של צוות סוכנים על סוכן יחיד, במבחן מחקר פנימי של Anthropic.</p></div>
+    <div class="card c-coral" data-step><div class="ico"><i data-g="chart"></i></div><span class="tag">המחיר</span><div class="bignum">פי 15</div><p>טוקנים בצוות סוכנים, לעומת שיחה רגילה.</p></div>
+    <div class="card c-gold" data-step><div class="ico"><i data-g="question"></i></div><span class="tag">לא מפרקים</span><h3>כשההקשר הוא העיקר</h3><p>פסקה אחת, רגע רגשי או החלטה אמנותית נשברים כשכמה ידיים נוגעות בהם.</p></div>
+  </div>
+  <div class="insight" data-step>מפרקים עד שכל משימה ניתנת לבדיקה. ואז עוצרים.</div>
+  <p class="src">Anthropic, 2025. How we built our multi-agent research system. מדידה פנימית של החברה, על משימות מחקר ולא על הפקת וידאו. הכרטיס השלישי: שיקול דעת שלנו.</p>
+</section>
+
+<section class="slide" id="s-decomp" data-part="02" data-title="מחולל: פירוק למשימות" data-narr="hide">
+  <h2>הנחיה שמחזירה מפה, ולא סרטון</h2>
+  <div class="grid2 build" data-nonet>
+    <div>
+      <div class="field"><label for="dc-out">מה התוצר?</label><select id="dc-out"><option>סרטון של עד 90 שניות</option><option>מצגת של עד 8 שקפים</option></select></div>
+      <div class="field"><label for="dc-who">מי המשתמש, ומה הרגע?</label><input id="dc-who" value="סטודנטית שהכרטיס שלה נדחה בקופה"></div>
+      <div class="field"><label for="dc-idea">הרעיון במשפט אחד</label><input id="dc-idea" value="הכלי מראה לאן הכסף הולך לפני שהוא נגמר"></div>
+      <div class="field"><label for="dc-have">מה כבר יש לכם?</label><input id="dc-have" value="מערכת עובדת, הקלטת מסך, 12 שניות של הקול שלי"></div>
+      <div class="field"><label for="dc-pc">המחשב שלכם</label><select id="dc-pc"><option>16GB זיכרון, בלי כרטיס גרפי</option><option>8GB זיכרון</option><option>Mac עם 16GB זיכרון מאוחד</option><option>מחשב עם כרטיס גרפי של 12GB</option></select></div>
+    </div>
+    <div class="outcol"><div class="prompt" id="dc-res" aria-live="polite"></div><div><button class="btn primary" data-copy="dc-res">העתקה</button><span class="copied" hidden>הועתק</span></div></div>
+  </div>
+</section>
+
+<section class="slide dark cine statement" id="s-break" data-min="10" data-part="הפסקה" data-title="הפסקה" data-narr="hide">
+  <img class="art" src="media/scene/k7-break.webp" alt="" loading="lazy">
+  <h2 class="nosplit">הפסקה</h2><p class="break-msg">גם צינור הפקה צריך לנשום.</p>
+</section>
+
+<section class="slide dark cine chapter c-violet" id="s-p3" data-min="28" data-part="03" data-narr="hide" data-title="מודל שגר אצלכם">
+  <img class="art" src="media/scene/k3-local.webp" alt="" loading="lazy"><div class="sweep"></div>
+  <div class="n">03</div><h2>מודל<br>שגר אצלכם</h2><p>ההקלטה נשארת במחשב. הקול יוצא ממנו.</p>
+</section>
+
+<section class="slide" id="s-whylocal" data-part="03" data-title="למה מקומי" data-say="הבית שלי הוא הלוח שלי.">
+  <h2>מתי שווה להריץ מודל אצלכם?</h2>
+  <div class="grid4">
+    <div class="card c-violet"><div class="ico"><i data-g="lock"></i></div><h3>חומר אישי</h3><p>דגימת קול היא מזהה ביומטרי. היא לא חייבת לעלות לשרת.</p></div>
+    <div class="card c-green"><div class="ico"><i data-g="refresh"></i></div><h3>הרבה ניסיונות</h3><p>שלושים טייקים בלי מונה קרדיטים שרץ ברקע.</p></div>
+    <div class="card c-blue"><div class="ico"><i data-g="cpu"></i></div><h3>גרסה קפואה</h3><p>המודל לא מתחלף באמצע הפרויקט. אותו זרע, אותה תוצאה.</p></div>
+    <div class="card c-coral" data-step><div class="ico"><i data-g="scale"></i></div><span class="tag">המחיר</span><h3>הכול עליכם</h3><p>התקנה, זיכרון, מהירות ותיקון תקלות. ולעיתים גם איכות נמוכה יותר.</p></div>
+  </div>
+  <div class="insight" data-step>מקומי או ענן היא החלטה לכל משימה בנפרד, ולא לכל הפרויקט.</div>
+  <p class="src">שיקול דעת שלנו. שחזור מדויק לפי זרע תלוי גם בחומרה ובגרסת הספריות.</p>
+</section>
+
+<section class="slide" id="s-anatomy" data-part="03" data-title="ממה בנוי מודל מקומי" data-narr="hide">
+  <h2>״להתקין מודל״: ארבע שכבות</h2>
+  <div class="split2" data-exp>
+    <div class="tabs v">
+      <button class="opt2 c-violet"><i data-g="layers"></i><span><b>משקולות</b>הקובץ הגדול</span></button>
+      <button class="opt2 c-blue"><i data-g="cpu"></i><span><b>מנוע הרצה</b>מה שמחשב איתן</span></button>
+      <button class="opt2 c-teal"><i data-g="book"></i><span><b>סביבה</b>ספריות, בגרסאות מסוימות</span></button>
+      <button class="opt2 c-coral"><i data-g="code"></i><span><b>הסקריפט שלכם</b>קלט, פלט ובדיקה</span></button>
+    </div>
+    <div class="panes">
+      <div class="paper"><h3>מיליארדי מספרים, בקובץ אחד או שניים</h3><p>במודל הקול שלי: 3.2GB. יורדים פעם אחת, ואז עובדים גם בלי רשת.</p><p class="why2">מה בודקים: רישיון, שפות, ומי פרסם.</p></div>
+      <div class="paper"><h3>התוכנה שמריצה את המשקולות</h3><p>PyTorch במחקר, MLX במחשבי Mac, ו־llama.cpp למודלי שפה. Ollama ו־LM Studio עוטפים מנוע בממשק נוח למודלי שפה.</p><p class="why2">מה בודקים: האם הוא מנצל את הכרטיס הגרפי שלכם.</p></div>
+      <div class="paper"><h3>תיקייה נפרדת לכל מודל</h3><p>שני מודלים דורשים לעיתים גרסאות סותרות של אותה ספרייה. סביבה וירטואלית מונעת מהם להתנגש.</p><p class="why2">מה בודקים: גרסת Python שהמודל נבדק איתה.</p></div>
+      <div class="paper"><h3>החלק היחיד שאתם כותבים</h3><p>קורא טקסט מקובץ, מפיק קול, ושומר בשם קבוע. סוכן קוד כותב אותו היטב, כשהחוזה ברור.</p><p class="why2">מה בודקים: שהוא מדווח על שגיאה, ולא ממשיך בשקט.</p></div>
+    </div>
+  </div>
+  <p class="src">גודל הקבצים נמדד במחשב שלי, Chatterbox Multilingual. ‏ollama.com ו־lmstudio.ai, נבדק 29.12.2026.</p>
+</section>
+
+<section class="slide" id="s-mem" data-part="03" data-title="מחשבון זיכרון" data-narr="hide">
+  <h2>זה ייכנס לי במחשב?</h2>
+  <div class="split2 top">
+    <div>
+      <div class="pickrow"><span><i data-g="cpu"></i>המודל</span><div class="chips" id="m-model"><button class="chip" aria-pressed="false" data-p="0.082">Kokoro, קול</button><button class="chip" aria-pressed="true" data-p="0.8">Chatterbox, קול</button><button class="chip" aria-pressed="false" data-p="8">מודל שפה 8B</button><button class="chip" aria-pressed="false" data-p="70">מודל שפה 70B</button></div></div>
+      <div class="pickrow"><span><i data-g="layers"></i>הדיוק</span><div class="chips" id="m-bits"><button class="chip" aria-pressed="true" data-b="4">32 ביט</button><button class="chip" aria-pressed="false" data-b="2">16 ביט</button><button class="chip" aria-pressed="false" data-b="1">8 ביט</button><button class="chip" aria-pressed="false" data-b="0.5">4 ביט</button></div></div>
+      <div class="pickrow"><span><i data-g="laptop"></i>הזיכרון שלי</span><div class="chips" id="m-ram"><button class="chip" aria-pressed="false" data-r="8">8GB</button><button class="chip" aria-pressed="true" data-r="16">16GB</button><button class="chip" aria-pressed="false" data-r="24">24GB</button><button class="chip" aria-pressed="false" data-r="48">48GB</button></div></div>
+      <div class="ramwrap" aria-hidden="true"><div class="ram"><i></i></div></div>
+    </div>
+    <div class="paper" id="mem-out" aria-live="polite"></div>
+  </div>
+  <div class="insight">משקולות = מספר הפרמטרים × בתים לפרמטר. זו הרצפה, לא התקרה.</div>
+  <p class="src">הפסיקה היא כלל אצבע שלנו: עד מחצית הזיכרון נוח, עד שלושה רבעים צפוף. לא לכל מודל קיימת גרסה בכל דיוק. בכרטיס גרפי נפרד מחשבים לפי הזיכרון שלו.</p>
+</section>
+
+<section class="slide dark cine statement" id="s-freeze" data-part="03" data-title="המחשב שלי קפא" data-narr="hide">
+  <img class="art" src="media/scene/k10-freeze.webp" alt="" loading="lazy">
+  <h2>3.2GB על הדיסק.<br><span class="hl">50GB בזיכרון.</span></h2>
+  <p>בנובמבר המחשב שלי קפא שלוש פעמים. הוא לא היה חלש. אני לא מדדתי.</p>
+</section>
+
+<section class="slide" id="s-post" data-part="03" data-title="תחקיר התקלה" data-say="אני קר רוח. הוא היה קר.">
+  <h2>התחקיר: מודדים, ואז מתקנים</h2>
+  <div class="split2 top">
+    <div class="paper chartbox" id="memchart"></div>
+    <div class="stackv">
+      <div class="opt2 c-coral" data-step><i data-g="search"></i><span><b>הסיבה</b>המטמון שמר חוצץ לכל אורך של רצף, ולא שחרר</span></div>
+      <div class="opt2 c-teal" data-step><i data-g="wand"></i><span><b>התיקון</b>לרוקן את המטמון כל 20 צעדים. אותו פלט בדיוק</span></div>
+      <div class="opt2 c-blue" data-step><i data-g="layers"></i><span><b>הפירוק</b>פסקה ארוכה מתחלקת לקטעים, בסופי משפטים</span></div>
+      <div class="opt2 c-violet" data-step><i data-g="lock"></i><span><b>המנעול</b>עבודה כבדה אחת בכל רגע, ועצירה ב־24GB</span></div>
+    </div>
+  </div>
+  <p class="src">מדידות שלי, 16.11.2026, MacBook Pro עם 48GB, ‏Chatterbox Multilingual על PyTorch. הנקודות הן אורכים שונים של טקסט, ולא ניסוי מבוקר.</p>
+</section>
+
+<section class="slide" id="s-models" data-part="03" data-title="בחירת מודל קול" data-narr="hide">
+  <h2>איזה מודל קול? קוראים את האותיות הקטנות</h2>
+  <table class="tbl"><thead><tr><th>מודל</th><th>עברית</th><th>שיבוט קול</th><th>רישיון</th><th>מה זה אומר לכם</th></tr></thead><tbody>
+    <tr><th>Chatterbox Multilingual</th><td>כן, אחת מ־23 שפות</td><td>כן, מדגימה קצרה</td><td>MIT</td><td>מתאים. אבל כבר לא מתוחזק</td></tr>
+    <tr><th>Kokoro 82M</th><td>לא מופיעה בדף המודל</td><td>לא, קולות מוכנים</td><td>Apache 2.0</td><td>קטן ומהיר, לקריינות באנגלית</td></tr>
+    <tr><th>XTTS v2</th><td>לא, 17 שפות אחרות</td><td>כן, מדגימה של 6 שניות</td><td>רישיון ייעודי של Coqui</td><td>לקרוא את התנאים לפני שימוש</td></tr>
+    <tr><th>F5-TTS</th><td>לא מצוינת בדף המודל</td><td>כן</td><td>CC BY-NC 4.0</td><td>שימוש לא מסחרי בלבד</td></tr>
+  </tbody></table>
+  <div class="insight" data-step>שלוש שאלות סינון, לפי הסדר: השפה, הרישיון, ומתי עדכנו אותו לאחרונה.</div>
+  <p class="src">דפי המודלים ב־GitHub וב־Hugging Face, נבדק 29.12.2026. ב־GitHub של Chatterbox נכתב שמאוגוסט 2026 המודל אינו מתוחזק.</p>
+</section>
+
+<section class="slide" id="s-voicepipe" data-part="03" data-title="הקול שלי, בשש משימות" data-say="שש משימות. דקה של דיבור.">
+  <h2>״בקול שלי״ זו לא משימה. אלה שש</h2>
+  <div class="flow six">
+    <div class="st c-gold"><div class="ico"><i data-g="mic"></i></div><b>דגימה</b><span>11 שניות נקיות, פתיחה חיה</span></div>
+    <div class="st c-coral" data-step><div class="ico"><i data-g="pen"></i></div><b>ניקוד</b><span>טקסט מנוקד, ומילון הגייה</span></div>
+    <div class="st c-violet" data-step><div class="ico"><i data-g="cpu"></i></div><b>הפקה</b><span>כמה טייקים לכל משפט</span></div>
+    <div class="st c-teal" data-step><div class="ico"><i data-g="search"></i></div><b>תמלול חוזר</b><span>מודל אחר כותב מה הוא שמע</span></div>
+    <div class="st c-blue" data-step><div class="ico"><i data-g="wave"></i></div><b>ניקוי</b><span>רעש, שקט ועוצמה אחידה</span></div>
+    <div class="st c-rose" data-step><div class="ico"><i data-g="user"></i></div><b>האוזן שלי</b><span>מאשר, או מוסיף למילון</span></div>
+  </div>
+  <div class="grid3 tight">
+    <div class="card c-coral" data-step><div class="ico"><i data-g="check"></i></div><h3>דיוק: עד 1.00</h3><p>עם ניקוד מלא. בלי ניקוד: 0.7–0.9.</p></div>
+    <div class="card c-violet" data-step><div class="ico"><i data-g="mic"></i></div><h3>דמיון: 0.90</h3><p>אחרי דגימה חדשה ונקייה. קודם: 0.79.</p></div>
+    <div class="card c-teal" data-step><div class="ico"><i data-g="heart"></i></div><h3>ועדיין</h3><p>הקלטה אמיתית שלי נשמעת טוב יותר.</p></div>
+  </div>
+  <p class="src">מדידות שלי, נובמבר 2026: התאמת תמלול לתסריט, ודמיון דובר מול הקלטות שלא שימשו כדגימה. המדדים לא מחליפים האזנה.</p>
+</section>
+
+<section class="slide" id="s-lab" data-part="03" data-title="מעבדת הקול" data-narr="hide">
+  <h2>אותו משפט, אותו מודל. מה השתנה?</h2>
+  <div class="takes">
+    <div class="take"><div class="pb" aria-hidden="true"><i data-g="wave"></i></div><div><b>בלי ניקוד</b><span>התמלול שמע: ״נועה <mark>פתחתה קוביץ וגלתן אל הלחל אסף</mark>״</span></div><div class="score"><b>0.75</b>התאמה לתסריט</div></div>
+    <div class="take" data-step><div class="pb" aria-hidden="true"><i data-g="wave"></i></div><div><b>עם ניקוד מלא, לפי הכללים</b><span>התמלול שמע: ״נועה פתחה את הקובץ וגילתה לאן הלך <mark>קל</mark> הכסף״</span></div><div class="score"><b>0.98</b>התאמה לתסריט</div></div>
+    <div class="take" data-step><div class="pb" aria-hidden="true"><i data-g="wave"></i></div><div><b>עם מילה אחת מהמילון: כּוֹל במקום כָּל</b><span>התמלול שמע: ״נועה פתחה את הקובץ, וגילתה לאן הלך כל הכסף״</span></div><div class="score"><b>0.99</b>התאמה לתסריט</div></div>
+  </div>
+  <div class="insight" data-step>הציון עלה במאית אחת. האוזן שמעה הבדל גדול. לכן יש גם מדד וגם אדם.</div>
+  <p class="src">הופק במחשב שלי, 29.12.2026: שלושה טייקים לכל גרסה, ומוצג אחד מכל שלושה. במילה ״כל״ המנוקדת לפי הכללים, אחד משלושה יצא תקין. עם התיקון, שלושתם. מדגם קטן, להדגמה.</p>
+</section>
+
+<section class="slide" id="s-record" data-part="03" data-title="הקלטת הדגימה" data-say="בלי מאוורר. בלי שכנים.">
+  <h2>הדגימה חשובה יותר מההגדרות</h2>
+  <div class="grid3">
+    <div class="card c-gold"><div class="ico"><i data-g="mic"></i></div><span class="tag">מה מקליטים</span><h3>10–12 שניות</h3><p>חדר שקט, טלפון קרוב, דיבור טבעי. במודל שלי רק עשר השניות הראשונות קובעות את הגוון.</p></div>
+    <div class="card c-violet"><div class="ico"><i data-g="spark"></i></div><span class="tag">איך פותחים</span><h3>באנרגיה</h3><p>שש השניות הראשונות קובעות את המנגינה. התחלה עייפה תיתן סרט עייף.</p></div>
+    <div class="card c-rose"><div class="ico"><i data-g="lock"></i></div><span class="tag">איפה שומרים</span><h3>רק אצלכם</h3><p>לא בריפו, לא בקבוצת הווטסאפ. מי שמחזיק בדגימה יכול לדבר בשמכם.</p></div>
+  </div>
+  <div class="insight">גם הדגימה שלי לא נמצאת באתר הזה.</div>
+  <p class="src">החלוקה ל־6 ול־10 שניות: קוד המקור של Chatterbox Multilingual, גרסה 0.1.7. במודל אחר המספרים יהיו שונים.</p>
+</section>
+
+<section class="slide" id="s-install" data-part="03" data-title="התקנה: ביד או עם סוכן" data-narr="hide">
+  <h2>מאפס למשפט ראשון</h2>
+  <div data-exp class="maptabs">
+    <div class="tabs seg" role="group" aria-label="דרך ההתקנה"><button>סוכן מתקין, אני מאשר</button><button>שלוש פקודות</button><button>הסקריפט</button></div>
+    <div class="panes">
+      <div><div class="prompt" id="ins-a">התקן לי במחשב מודל לשיבוט קול בעברית: Chatterbox Multilingual.
+לפני שאתה מתקין, בדוק ודווח לי: מערכת ההפעלה, הזיכרון, המקום בדיסק, הרישיון ומועד העדכון האחרון של המודל. חכה לאישור.
+
+גבולות:
+- סביבה וירטואלית בתיקייה חדשה. לא לשנות את Python של המערכת.
+- ההקלטה שלי, me.wav, לא יוצאת מהמחשב.
+- עבודה אחת בכל רגע. לעצור אם התהליך עובר מחצית מהזיכרון.
+
+בדיקה:
+- צור שלושה טייקים למשפט מנוקד אחד.
+- תמלל כל טייק עם ivrit-ai/whisper-large-v3-turbo והשווה למשפט.
+- הצג טבלה: אורך, התאמה לטקסט, שיא זיכרון. אני בוחר באוזן.</div><div class="copyrow"><button class="btn primary" data-copy="ins-a">העתקה</button><span class="copied" hidden>הועתק</span></div></div>
+      <div><pre class="code" id="ins-b" dir="ltr">python3.11 -m venv voice
+source voice/bin/activate
+pip install chatterbox-tts</pre><div class="copyrow"><button class="btn primary" data-copy="ins-b">העתקה</button><span class="copied" hidden>הועתק</span></div><div class="note2">ב־Windows השורה השנייה היא <bdi dir="ltr">voice\Scripts\activate</bdi>. בהרצה הראשונה יורדים כ־3.2GB של משקולות.</div></div>
+      <div><pre class="code" id="ins-c" dir="ltr">import torchaudio
+from chatterbox.mtl_tts import ChatterboxMultilingualTTS
+
+model = ChatterboxMultilingualTTS.from_pretrained(device="cpu")  # "mps" / "cuda"
+text = open("line-01.txt", encoding="utf-8").read()   # fully pointed Hebrew
+wav = model.generate(text, language_id="he", audio_prompt_path="me.wav",
+                     exaggeration=0.5, cfg_weight=0.3)
+torchaudio.save("line-01.wav", wav, model.sr)</pre><div class="copyrow"><button class="btn primary" data-copy="ins-c">העתקה</button><span class="copied" hidden>הועתק</span></div></div>
+    </div>
+  </div>
+  <p class="src">github.com/resemble-ai/chatterbox, נבדק 29.12.2026. הממשק אומת מול גרסה 0.1.7 שמותקנת אצלי. ההתקנה מאפס לא הורצה מחדש, ולא נבדקה ב־Windows.</p>
+</section>
+
+<section class="slide" id="s-silent" data-part="03" data-title="כשל שקט" data-say="הוא אמר משהו. ביומן.">
+  <h2>הכשל המסוכן: כשהכול ״עובד״</h2>
+  <div class="split2">
+    <div>
+      <pre class="code" dir="ltr">try:
+    from dicta_onnx import Dicta
+    return Dicta().add_diacritics(text)
+except ImportError:
+    logger.warning("Hebrew text
+        processing skipped")
+    return text</pre>
+      <p class="cap">מתוך קוד הטיפול בעברית של Chatterbox, מקוצר.</p>
+    </div>
+    <div class="stackv">
+      <div class="opt2 c-coral" data-step><i data-g="eye"></i><span><b>מה קורה</b>רכיב הניקוד חסר, והמודל ממשיך בלי ניקוד</span></div>
+      <div class="opt2 c-violet" data-step><i data-g="question"></i><span><b>מה רואים</b>קובץ קול תקין, עם מילים משובשות</span></div>
+      <div class="opt2 c-teal" data-step><i data-g="check"></i><span><b>מה תופס את זה</b>תמלול חוזר, שמשווה פלט לקלט</span></div>
+    </div>
+  </div>
+  <div class="insight" data-step>מבחן בודק את התוצר. הוא לא מסתמך על כך שלא הופיעה שגיאה.</div>
+  <p class="src">chatterbox-tts 0.1.7, קובץ tokenizer.py. כך זה גם במחשב שלי, ולכן אני כותב את הניקוד בעצמי.</p>
+</section>
+
+<section class="slide" id="s-swap" data-part="03" data-title="המודל יתחלף. החוזה נשאר" data-say="גם כלי מוחלף. תשאלו רגלי.">
+  <h2>המודל יתחלף. החוזה נשאר</h2>
+  <div class="flow3">
+    <div class="node3"><i data-g="doc"></i><b>line-01.txt</b>טקסט מנוקד</div><div class="plug"></div>
+    <div class="node3 swap"><i data-g="refresh"></i><b>say(text, voice)</b>היום Chatterbox. מחר אחר</div><div class="plug"></div>
+    <div class="node3"><i data-g="wave"></i><b>line-01.wav</b>אותו שם, אותו פורמט</div>
+  </div>
+  <div class="grid3 tight">
+    <div class="card c-blue" data-step><div class="ico"><i data-g="link"></i></div><h3>ממשק אחד</h3><p>שאר הצינור לא יודע איזה מודל דיבר.</p></div>
+    <div class="card c-teal" data-step><div class="ico"><i data-g="target"></i></div><h3>סט זהב לקול</h3><p>חמישה משפטים קשים: שמות, מספרים, ״כל״.</p></div>
+    <div class="card c-coral" data-step><div class="ico"><i data-g="scale"></i></div><h3>מעבר לפי ציון</h3><p>מודל חדש נכנס רק אם עבר את אותו סט.</p></div>
+  </div>
+  <p class="src">העיקרון מתאים גם למודלי שפה, ולמערכת שאתם בונים בפרויקט הסיום.</p>
+</section>
+
+<section class="slide" id="s-consent" data-part="03" data-title="קול הוא זהות" data-say="יש לי רק קול אחד. תשמרו עליו.">
+  <h2>קול הוא זהות</h2>
+  <div class="grid3">
+    <div class="card c-green"><div class="ico"><i data-g="check"></i></div><h3>מותר</h3><p>הקול שלכם. או קול של מי שאישר בכתב את המטרה הזו.</p></div>
+    <div class="card c-rose"><div class="ico"><i data-g="x"></i></div><h3>לא עושים</h3><p>מרצה, חברה, זמר או סבא ז״ל, ״רק בשביל הבדיחה״.</p></div>
+    <div class="card c-violet"><div class="ico"><i data-g="wave"></i></div><h3>משאירים סימן</h3><p>כתובית ״קול שנוצר בבינה מלאכותית״. ב־Chatterbox יש גם סימן מים שלא שומעים.</p></div>
+  </div>
+  <div class="insight" data-step>אם אפשר לשבט אתכם מהודעה קולית, קבעו עם המשפחה מילת זיהוי.</div>
+  <p class="src">סימן המים: Perth של Resemble AI, לפי דף המודל. הכללים הם הנחיית אתיקה שלנו ואינם ייעוץ משפטי.</p>
+</section>
+
+<section class="slide dark cine chapter c-teal" id="s-p4" data-min="12" data-part="04" data-narr="hide" data-title="תמונה, תנועה ועריכה">
+  <img class="art" src="media/scene/k4-image.webp" alt="" loading="lazy"><div class="sweep"></div>
+  <div class="n">04</div><h2>תמונה, תנועה<br>ועריכה</h2><p>הרבה עובדים במקביל. סיפור אחד.</p>
+</section>
+
+<section class="slide" id="s-bible" data-part="04" data-title="הקשר משותף" data-narr="hide">
+  <h2>הקשר משותף: הדף שכל משימה מקבלת</h2>
+  <div class="grid2 build" data-nonet>
+    <div>
+      <div class="field"><label for="cb-name">דמות</label><input id="cb-name" value="נועה, בת 23, סטודנטית ומלצרית"></div>
+      <div class="field"><label for="cb-look">מראה קבוע</label><input id="cb-look" value="תלתלים כהים אסופים, מעיל אפור, תיק בד צהוב"></div>
+      <div class="field"><label for="cb-style">משפט סגנון</label><input id="cb-style" value="איור דיו וצבעי מים, אור ערב חם, רקע עירוני"></div>
+      <div class="field"><label for="cb-never">מה לא משתנה אף פעם</label><input id="cb-never" value="התיק הצהוב תמיד בתמונה"></div>
+      <div class="field"><label for="cb-voice">קול</label><input id="cb-voice" value="גוף שלישי, משפטים קצרים, הומור יבש"></div>
+    </div>
+    <div class="outcol"><div class="prompt" id="cb-out" aria-live="polite"></div><div><button class="btn primary" data-copy="cb-out">העתקה</button><span class="copied" hidden>הועתק</span></div></div>
+  </div>
+  <p class="src">זה המקביל של CLAUDE.md לסיפור: קובץ אחד, שמצורף לכל חוזה.</p>
+</section>
+
+<section class="slide full dark" id="s-trailer" data-part="04" data-title="סרט: הטריילר של מה שביקשת" data-narr="hide">
+  <div class="video-wrap"><video id="film-tr" preload="none" controls playsinline poster="media/trailer.webp" src="media/trailer-he.mp4" aria-label="הטריילר של הסדרה מה שביקשת"></video></div>
+  <button class="playcover" data-play="film-tr"><img loading="lazy" src="media/trailer.webp" alt=""><span class="pl"><i aria-hidden="true">▶</i><span><small>מה שביקשת · הטריילר</small><b>שבעה סרטים, צינור אחד</b><span>שימו לב למה שנשאר קבוע כשהעולם מתחלף</span></span></span></button>
+</section>
+
+<section class="slide" id="s-behind" data-part="04" data-title="מאחורי הקלעים" data-narr="hide">
+  <h2>הטריילר, כטבלת מבצעים</h2>
+  <table class="tbl"><thead><tr><th>משימה</th><th>מי ביצע</th><th>איפה רץ</th><th>מה פסל אדם</th></tr></thead><tbody>
+    <tr><th>תסריט ובימוי</th><td>Claude, עם ביקורת של Gemini ו־ChatGPT</td><td>ענן</td><td>משפטים שהסבירו במקום להראות</td></tr>
+    <tr><th>תמונות פתיחה</th><td>ChatGPT</td><td>ענן, בתוך המנוי</td><td>דמות שהשתנתה בין שוטים</td></tr>
+    <tr><th>תנועה</th><td>LTX</td><td>המחשב שלי</td><td>חפצים שנעלמו לפני סוף השוט</td></tr>
+    <tr><th>קריינות באנגלית</th><td>Kokoro</td><td>המחשב שלי</td><td>השיבוט שלי: האנגלית לא נשמעה טבעית</td></tr>
+    <tr><th>מוזיקה, כתוביות ועריכה</th><td>קוד: Remotion ו־FFmpeg</td><td>המחשב שלי</td><td>קצב, ושקט אחרי משפט חזק</td></tr>
+  </tbody></table>
+  <div class="insight" data-step>223 שוטים הופקו לשבעת הסרטים. ההחלטה הקשה הייתה מה לא להכניס.</div>
+  <p class="src">מתוך תיעוד ההפקה של ״מה שביקשת״, arielnevo.github.io/what-you-asked-for</p>
+</section>
+
+<section class="slide" id="s-shot" data-part="04" data-title="חוזה לשוט אחד" data-narr="hide">
+  <h2>חוזה לשוט אחד</h2>
+  <div class="grid2 build" data-nonet>
+    <div>
+      <div class="field"><label for="sh-who">מי בתמונה?</label><input id="sh-who" value="נועה, מול קופה בבית קפה, כרטיס אשראי ביד"></div>
+      <div class="field"><label for="sh-act">פעולה אחת</label><input id="sh-act" value="היא מורידה לאט את הכרטיס ומסתכלת בטלפון"></div>
+      <div class="field"><label for="sh-cam">מצלמה</label><select id="sh-cam"><option>מצלמה קבועה בגובה העיניים</option><option>התקרבות איטית</option><option>תנועה לצד</option><option>מבט מלמעלה</option></select></div>
+      <div class="field"><label for="sh-keep">מה חייב להישאר עד הסוף?</label><input id="sh-keep" value="הכרטיס בידה, התיק הצהוב על הכתף"></div>
+      <div class="field"><label for="sh-fail">מתי פוסלים?</label><input id="sh-fail" value="ידיים מעוותות, חפץ שנעלם, טקסט על המסך"></div>
+    </div>
+    <div class="outcol"><div class="prompt" id="sh-out" aria-live="polite"></div><div><button class="btn primary" data-copy="sh-out">העתקה</button><span class="copied" hidden>הועתק</span></div></div>
+  </div>
+</section>
+
+<section class="slide" id="s-vids" data-part="04" data-title="מסלול בלי התקנה" data-narr="hide">
+  <h2>המסלול בלי התקנה: שכבות בדפדפן</h2>
+  <div class="grid2 build" data-nonet style="grid-template-columns:260px 1.5fr 1fr" data-layers>
+    <div class="phone small"><video src="media/psychologist.mp4" poster="media/psychologist.webp" controls playsinline preload="none" aria-label="הסרטון בינה מלאכותית על ספת הפסיכולוג"></video></div>
+    <div class="shotwrap"><img loading="lazy" class="shot" src="media/vids-couch-1.webp" alt="עורך Google Vids עם הסרטון האנכי, ומתחתיו ציר זמן עם סצנות, תמונה ומוזיקה"><span class="hot" aria-hidden="true"></span></div>
+    <div class="layers" role="group" aria-label="השכבות">
+      <button class="layer c-rose" data-img="media/vids-couch-1.webp" data-box="8.4,79.8,87.6,9.2"><i data-g="film"></i><span>סצנות<small>14 קטעים קצרים</small></span></button>
+      <button class="layer c-gold" data-img="media/vids-couch-1.webp" data-box="8.5,89.2,5.2,3.6"><i data-g="image"></i><span>תמונה<small>הפתיח נוצר ב־Gemini</small></span></button>
+      <button class="layer c-teal" data-img="media/vids-couch-2.webp" data-box="46.4,89.2,12.2,3.6"><i data-g="play"></i><span>וידאו<small>תנועה לכל סצנה</small></span></button>
+      <button class="layer c-violet" data-img="media/vids-couch-1.webp" data-box="8.4,92.8,87.6,3.8"><i data-g="music"></i><span>מוזיקה<small>ושקט באמצע</small></span></button>
+      <button class="layer c-blue" data-img="media/vids-couch-1.webp" data-box="44.9,14.8,15.8,50.4"><i data-g="pen"></i><span>כותרת<small>שכבת טקסט, קל לתקן</small></span></button>
+    </div>
+  </div>
+  <div class="insight">גם כאן יש מפת משימות. רק שהיא נראית כמו ציר זמן.</div>
+  <p class="src">״בינה מלאכותית על ספת הפסיכולוג״, Google Vids. צילומי מסך: דצמבר 2026.</p>
+</section>
+
+<section class="slide dark cine chapter c-rose" id="s-p5" data-min="8" data-part="05" data-narr="hide" data-title="איכות ואחריות">
+  <img class="art" src="media/scene/k5-measure.webp" alt="" loading="lazy"><div class="sweep"></div>
+  <div class="n">05</div><h2>איכות<br>ואחריות</h2><p>מה פוסלים, איך מסבירים, ומה חותמים.</p>
+</section>
+
+<section class="slide" id="s-judge" data-part="05" data-title="שלושה שופטים" data-say="שלושה שופטים. סוס אחד.">
+  <h2>שלושה שופטים, לפי מחיר הטעות</h2>
+  <div class="grid3">
+    <div class="card c-blue"><div class="ico"><i data-g="code"></i></div><span class="tag">קוד</span><h3>מה שאפשר לספור</h3><p>אורך עד 90 שניות, יחס תמונה, עוצמת קול, והתאמת התמלול לתסריט.</p></div>
+    <div class="card c-violet"><div class="ico"><i data-g="bot"></i></div><span class="tag">מודל שופט</span><h3>מה שאפשר לנסח</h3><p>״האם נועה לובשת מעיל אפור בכל התמונות?״ שאלה אחת, תשובת כן או לא.</p></div>
+    <div class="card c-coral"><div class="ico"><i data-g="users"></i></div><span class="tag">אנשים</span><h3>מה שמרגישים</h3><p>שלושה צופים שלא מכירים את המוצר. מה הבנתם? איפה איבדתם עניין?</p></div>
+  </div>
+  <div class="insight" data-step>קודם הבדיקה הזולה. האנשים מקבלים רק גרסה שעברה את השתיים הראשונות.</div>
+  <p class="src">המסגרת שלנו, בהמשך למדידת האיכות בפרויקט הסיום.</p>
+</section>
+
+<section class="slide" id="s-rejected" data-part="05" data-title="שלושה תוצרים שפסלתי" data-narr="hide">
+  <h2>שלושה תוצרים שפסלתי, במשפט אחד כל אחד</h2>
+  <div class="grid3">
+    <div class="card c-coral"><div class="ico"><i data-g="mic"></i></div><span class="tag">קול</span><h3>השיבוט באנגלית</h3><p>הוא היה דומה לי, אבל לא נשמע כמו אדם שמדבר אנגלית. החלפתי בקול מוכן.</p></div>
+    <div class="card c-violet"><div class="ico"><i data-g="film"></i></div><span class="tag">שוט</span><h3>הבת שנעלמה</h3><p>המצלמה התקרבה לאב, והבת בדלת נמחקה. בלעדיה אין סיפור.</p></div>
+    <div class="card c-gold"><div class="ico"><i data-g="pen"></i></div><span class="tag">מילה</span><h3>״כל״ שנשמע ״קל״</h3><p>הכתובית הייתה נכונה, והאוזן לא. הוספתי את המילה למילון ההגייה.</p></div>
+  </div>
+  <div class="insight">זה הפורמט שמגישים: מה המודל הציע, מה החלטתי, ולמה.</div>
+  <p class="src">מקרים אמיתיים מהפקות שלי, נובמבר–דצמבר 2026. בפרויקט הסיום מצרפים שלוש דוגמאות כאלה.</p>
+</section>
+
+<section class="slide" id="s-meai" data-part="05" data-title="אני וה־AI" data-narr="hide">
+  <h2>״אני וה־AI״, כשהמפה כבר קיימת</h2>
+  <table class="tbl"><thead><tr><th>שלב</th><th>מה עשיתי אני</th><th>מה עשתה הבינה המלאכותית</th><th>איך בדקתי ומה שיניתי</th></tr></thead><tbody>
+    <tr><th>תסריט</th><td>בחרתי את הרגע בקופה</td><td>כתבה שלוש גרסאות</td><td>מחקתי משפט שכל אחד היה יכול לכתוב</td></tr>
+    <tr><th>קריינות</th><td>הקלטתי דגימה, תיקנתי ניקוד</td><td>הפיקה שלושה טייקים, במחשב שלי</td><td>תמלול חוזר, ואז האזנה</td></tr>
+    <tr><th>תמונות</th><td>כתבתי דף סגנון</td><td>ציירה 18 תמונות פתיחה</td><td>פסלתי חמש שבהן חסר התיק הצהוב</td></tr>
+    <tr><th>צילום המוצר</th><td>הקלטתי מסך</td><td>לא השתתפה</td><td>בדקתי שאין בצילום פרטים אישיים</td></tr>
+  </tbody></table>
+  <div class="insight" data-step>כל שורה היא חוזה אחד מהמפה. אם פירקתם היטב, הטבלה כבר כתובה.</div>
+  <p class="src">מבנה הטבלה: נספח ב׳ של פרויקט הסיום. התוכן הוא דוגמה מומצאת.</p>
+</section>
+
+<section class="slide" id="s-disclose" data-part="05" data-title="לספר איך זה נעשה" data-say="נעשה בעזרת סוס.">
+  <h2>לגלות, ולהסביר לשם מה</h2>
+  <div class="split2">
+    <div><div class="bignum huge">261</div><p>משתתפים בניסוי ביפן. גילוי שטקסט נכתב בעזרת בינה מלאכותית פגע בדרך כלל באמון בכותב.</p><p class="why2">החוקרים מציעים להסביר גם לאיזו מטרה השתמשו בה.</p></div>
+    <div class="paper"><h3>שורת קרדיט שעובדת</h3><p>״הסיפור, הבחירות וצילומי המסך שלי. התמונות נוצרו במודל תמונה. הקול הוא שיבוט של הקול שלי, שהופק במחשב שלי.״</p><p class="why2">לפני שמגישים: בלי פרטים אישיים בצילומי המסך, בלי מוזיקה שאין לכם רישיון אליה, ובלי פנים או קול של מי שלא אישר.</p></div>
+  </div>
+  <p class="src">Understanding Reader Perception Shifts upon Disclosure of AI Authorship, 2025. נוסח הקרדיט: הצעה שלנו.</p>
+</section>
+
+<section class="slide dark cine chapter c-gold" id="s-ex" data-min="10" data-part="תרגיל" data-title="המפה שלכם" data-narr="hide">
+  <img class="art" src="media/scene/k6-workshop.webp" alt="" loading="lazy"><div class="sweep"></div>
+  <h2>המפה שלכם</h2><p>מפת משימות לתוצר הסיפור שלכם. לבד או בזוגות.</p>
+  <a class="qr" href="workshop.html" target="_blank" rel="noopener"><img src="media/qr-workshop.svg" alt="קוד לסריקה: דף התרגיל" width="210" height="210" loading="lazy"><span><b>סרקו לדף התרגיל</b><bdi dir="ltr">arielnevo.github.io<br>/ai-storytelling-students/workshop.html</bdi></span></a>
+</section>
+
+<section class="slide" id="s-exercise" data-part="תרגיל" data-title="שעון התרגיל" data-narr="low" data-say="משימה אחת. חוזה אחד.">
+  <div style="margin:auto;text-align:center;width:100%">
+    <h2 id="ex-phase" class="nosplit">משרטטים</h2>
+    <div class="timer" id="ex-timer" role="timer" aria-live="off">04:00</div>
+    <div class="chips" data-phases="ex-timer" data-title="ex-phase" role="group" aria-label="שלבי התרגיל" style="justify-content:center;margin-top:20px">
+      <button class="chip" aria-pressed="true" data-sec="240" data-name="משרטטים">1 · מפה: משימות, ומי מבצע כל אחת</button>
+      <button class="chip" aria-pressed="false" data-sec="180" data-name="מחליפים">2 · מחליפים: איזו משימה בלי מבחן?</button>
+    </div>
+    <div style="display:flex;gap:14px;justify-content:center;margin-top:22px"><button class="btn warm" data-timer="ex-timer" data-sec="240">התחלה</button><button class="btn" data-timer-reset="ex-timer" data-sec="240">איפוס</button></div>
+  </div>
+</section>
+
+<section class="slide dark cine statement" id="s-close" data-part="סיום" data-title="שאלה לסיום" data-narr="hide">
+  <img class="art" src="media/scene/k9-close.webp" alt="" loading="lazy">
+  <h2>איזו חוליה בסיפור שלכם <span class="hl">לא תמסרו לאף אחד?</span></h2>
+  <p class="small">ד״ר אריאל נבו · התמונות באתר נוצרו בבינה מלאכותית</p>
+</section>
+</div>
+</main>
+
+<div class="progress" aria-hidden="true"><i></i></div>
+<div class="clock" aria-live="off"></div>
+<div class="hud" role="toolbar" aria-label="ניווט במצגת">
+  <button data-act="prev" aria-label="השקף הקודם">→</button>
+  <button data-act="next" aria-label="השקף הבא">←</button>
+  <button data-act="ov" aria-label="כל השקפים">▦</button>
+  <button data-act="pres">חלון מרצה</button>
+  <button data-act="full" aria-label="מסך מלא">⤢</button>
+  <button data-act="help" aria-label="קיצורי מקשים">?</button>
+  <a href="accessibility.html">נגישות</a>
+</div>
+<div class="overview" role="dialog" aria-label="כל השקפים"></div>
+<div class="blank" aria-hidden="true"></div>
+<div class="help" role="dialog" aria-label="קיצורי מקשים"><div>
+  <h2 style="font-size:26px;margin-bottom:12px">קיצורי מקשים</h2>
+  <table>
+    <tr><td><kbd>←</kbd><kbd>רווח</kbd></td><td>הבא (או החלק הבא בשקף)</td></tr>
+    <tr><td><kbd>→</kbd></td><td>הקודם</td></tr>
+    <tr><td><kbd>O</kbd></td><td>כל השקפים</td></tr>
+    <tr><td><kbd>P</kbd></td><td>חלון מרצה: הערות, השקף הבא ושעון</td></tr>
+    <tr><td><kbd>T</kbd></td><td>שעון מול התכנון</td></tr>
+    <tr><td><kbd>F</kbd></td><td>מסך מלא</td></tr>
+    <tr><td><kbd>B</kbd></td><td>מסך ריק</td></tr>
+    <tr><td><kbd>Esc</kbd></td><td>סגירה</td></tr>
+  </table>
+  <p style="font-size:16px;color:var(--muted)">המקשים עובדים גם במקלדת עברית. אפשר גם להחליק במסך מגע. <a href="accessibility.html">הצהרת נגישות</a></p>
+</div></div>
+
+<dialog class="player" id="player" aria-label="נגן סרט">
+  <div class="ph"><strong id="player-title"></strong><button class="btn" id="player-close">סגירה</button></div>
+  <video id="player-video" controls playsinline preload="none"></video>
+</dialog>
+
+<script src="assets/icons.js?v=1"></script>
+<script src="assets/deck.js?v=1"></script>
+<script src="assets/kit.js?v=1"></script>
+<script src="assets/tools.js?v=1"></script>
+</body>
+</html>
